@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Key | Exhibition install sheet</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#202821;background:#f4f1e8;--line:#aaa399;--ink:#203426}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:clamp(15px,4vw,48px)}h1,h2,h3,p{margin:0 0 .55rem}h1{font:700 clamp(2.6rem,8vw,4.7rem)/1 Georgia,serif;letter-spacing:-.04em}h2{font:700 1.5rem Georgia,serif}.eyebrow,.edge,.axis{font:.75rem ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}.intro{max-width:64ch;margin:1rem 0}.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.sheet{background:#fffdf6;border:1px solid var(--line);padding:clamp(10px,2vw,22px);margin-bottom:1rem}.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.map{margin:0;min-width:0}.edge{text-align:center;margin:.45rem 0;font-weight:bold;color:var(--ink)}.columns{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;margin-left:1rem}.mapbody{display:grid;grid-template-columns:1rem minmax(0,1fr)}.rows{display:grid;grid-template-rows:repeat(3,1fr);align-items:center;text-align:left}.board{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));height:clamp(123px,23vw,210px);border:2px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%),repeating-linear-gradient(0deg,transparent 0 calc(33.333% - 1px),var(--line) calc(33.333% - 1px) 33.333%)}.board i{background:transparent;border:0;pointer-events:none}.block{z-index:1;margin:2px;min-width:0;min-height:0;padding:1px;background:#d7dfcb;border:1px solid #415940;line-height:1.1;text-align:center;font:700 .75rem ui-monospace,monospace;overflow:hidden;border-radius:0;color:#172c1f}.block[data-selected=true]{background:#24523a;color:#fff}.beam{z-index:1;margin:2px;display:grid;place-items:center;font:700 .66rem ui-monospace,monospace;background:repeating-linear-gradient(135deg,#e9decd 0 4px,#d1bd9f 4px 5px);overflow:hidden;text-align:center}.workflow{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.4fr);gap:1rem}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.7rem 0}label{font-size:.85rem;font-weight:700;display:block}select,button{font:inherit;color:inherit}select{width:100%;padding:.4em;border:1px solid #625e52;background:#fffdf6}button{cursor:pointer;border:1px solid #5d695c;background:#fffdf6;padding:.4em .68em;border-radius:3px}button.primary{background:var(--ink);color:white}button:focus-visible,select:focus-visible{outline:3px solid #b76a12;outline-offset:2px}#status{margin:.6rem 0 0;min-height:3em}#status.error{color:#8a251b}table{border-collapse:collapse;width:100%;font-size:.86rem;table-layout:fixed}th,td{padding:.35rem .2rem;border-bottom:1px solid #cdc6ba;text-align:left;overflow-wrap:anywhere}th:first-child{width:16%}th:nth-child(2){width:45%}small,.muted{color:#4d534a}footer{font-size:.83rem;color:#4d534a;margin:.8rem 0}
+@media(max-width:700px){.maps,.workflow{grid-template-columns:1fr}.map+.map{margin-top:.8rem}.board{height:150px}}
+@media print{@page{size:A4 portrait;margin:13mm}body,main{background:#fff;color:#000;margin:0;padding:0}.toolbar,.edit,.intro,footer,.screen-only{display:none}.sheet{padding:10px;margin:8px 0;border:1px solid #444;break-inside:avoid}.maps{grid-template-columns:repeat(2,minmax(0,1fr))}.map+.map{margin-top:0}.workflow{display:block}.board{height:100px}.block,.beam{color:#000!important;background:#fff!important;border:1px solid #444}.beam{border-style:dashed}h1{font-size:28pt}}
+</style>
+</head>
+<body><main>
+<p class="eyebrow">Installation sheet / Demonstration case</p>
+<h1>Case Key</h1>
+<p class="intro">Two installers, one physical case. Move a tray on the front map and give the installer at the rear the matching position without changing any specimen numbers.</p>
+<div class="toolbar"><button id="print" class="primary" type="button">Print install sheet</button><button id="export" type="button">Download position CSV</button><button id="reset" type="button">Restore sample</button></div>
+<section class="sheet" aria-labelledby="maps-title"><h2 id="maps-title">Case 04 · Field collection</h2><p class="muted">5 bays × 3 rows. On both maps, the installer stands at the bottom. Position is the tray’s top-left cell.</p><div class="maps" id="maps"></div><p class="muted" style="margin-top:.6rem"><small>Hatched cell: fixed support. Matching numbers identify the same tray; footprints are drawn to scale in grid bays.</small></p></section>
+<div class="workflow">
+<section class="sheet edit" aria-labelledby="edit-title"><h2 id="edit-title">Move a tray</h2><p class="muted">Select a numbered tray on either map, or pick it below. Coordinates are entered from the front.</p><form id="move"><div class="formgrid">
+<label>Tray<select id="item"></select></label><label>Column<select id="col"></select></label><label>Row<select id="row"></select></label><label>Front orientation<select id="turn"><option value="0">0° · marker up</option><option value="1">90° · marker right</option><option value="2">180° · marker down</option><option value="3">270° · marker left</option></select></label>
+</div><button class="primary" type="submit">Save position</button></form><p id="status" role="status" aria-live="polite"></p></section>
+<section class="sheet" aria-labelledby="key-title"><h2 id="key-title">Tray key</h2><table><thead><tr><th scope="col">No.</th><th scope="col">Specimen</th><th scope="col">Front</th><th scope="col">Rear</th></tr></thead><tbody id="manifest"></tbody></table><p class="muted" style="margin-top:.6rem"><small>Angles refer to the tray’s physical marker, clockwise from the top of each map; labels are always readable.</small></p></section>
+</div>
+<footer>Fictional installation data. Prototype built with AI assistance. Changes are kept only in this tab; print or export before closing.</footer>
+</main>
+<script>
+/* BEGIN CORE */
+"use strict";
+const COLS=5, ROWS=3, FIXED=[{x:2,y:1,w:1,h:1}];
+const SAMPLE=[
+{id:"01",name:"River pebble tray",x:0,y:0,w:2,h:1,t:0},
+{id:"02",name:"Pressed fern folio",x:3,y:0,w:1,h:2,t:1},
+{id:"03",name:"Ochre fragment mount",x:0,y:1,w:1,h:1,t:0},
+{id:"04",name:"Basalt core cradle",x:4,y:1,w:2,h:1,t:1},
+{id:"05",name:"Shell comparison dish",x:1,y:2,w:2,h:1,t:2}];
+const copySample=()=>SAMPLE.map(p=>({...p}));
+const footprint=p=>({...p,w:p.t%2?p.h:p.w,h:p.t%2?p.w:p.h});
+function rear(p){const f=footprint(p);return {...p,x:COLS-f.x-f.w,y:ROWS-f.y-f.h,t:(p.t+2)%4};}
+function overlaps(a,b){return a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;}
+function relocate(data,id,x,y,t){
+ const old=data.find(p=>p.id===id);
+ if(!old)return {error:"Select an existing tray."};
+ if(![x,y,t].every(Number.isInteger)||x<0||y<0||t<0||t>3)return {error:"Choose a position and orientation."};
+ const p={...old,x,y,t},f=footprint(p);
+ if(f.x+f.w>COLS||f.y+f.h>ROWS)return {error:"That footprint extends beyond the case."};
+ if(FIXED.some(b=>overlaps(f,b)))return {error:"That footprint covers the fixed support."};
+ const clash=data.find(q=>q.id!==id&&overlaps(f,footprint(q)));
+ if(clash)return {error:"That footprint overlaps tray "+clash.id+"."};
+ return {placements:data.map(q=>q.id===id?p:q)};
+}
+function position(p){return String.fromCharCode(65+p.x)+(p.y+1);}
+function csv(data){
+ const rows=[["Tray","Specimen","Front cell","Front angle clockwise","Rear cell","Rear angle clockwise","Width (bays)","Depth (bays)"],...data.map(p=>{
+  const r=rear(p),f=footprint(p);return [p.id,p.name,position(p),p.t*90,position(r),r.t*90,f.w,f.h];})];
+ return rows.map(row=>row.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(",")).join("\r\n")+"\r\n";
+}
+/* END CORE */
+const el=id=>document.getElementById(id);
+const arrows=["↑","→","↓","←"];
+let data=copySample(),selected="01";
+function node(tag,cls,str){const n=document.createElement(tag);if(cls)n.className=cls;if(str!==undefined)n.textContent=str;return n;}
+function label(p){return position(p)+" · "+p.t*90+"°";}
+function put(n,p){n.style.gridColumn=(p.x+1)+" / span "+p.w;n.style.gridRow=(p.y+1)+" / span "+p.h;}
+function map(side){
+ const fig=node("figure","map");
+ fig.append(node("figcaption","edge",side==="front"?"Front installer view":"Rear installer view"));
+ const cols=node("div","columns axis");for(const s of "ABCDE")cols.append(node("span","",s));fig.append(cols);
+ const wrap=node("div","mapbody"), rows=node("div","rows axis"), board=node("div","board");for(const s of "123")rows.append(node("span","",s));
+ const flip=side==="rear";
+ for(const b of FIXED){
+  const q=flip?{...b,x:COLS-b.x-b.w,y:ROWS-b.y-b.h}:b;
+  const n=node("span","beam","POST");put(n,q);board.append(n);
+ }
+ for(const p of data){
+  const q=flip?rear(p):p, f=footprint(q),b=node("button","block",p.id+" "+arrows[q.t]);
+  b.type="button";b.dataset.selected=String(selected===p.id);b.dataset.tray=p.id;b.setAttribute("aria-label","Tray "+p.id+" "+p.name+", "+label(q)+" "+side);
+  b.setAttribute("aria-pressed",String(selected===p.id));put(b,f);
+  b.addEventListener("click",()=>{select(p.id);el("item").focus();});board.append(b);
+ }
+ wrap.append(rows,board);fig.append(wrap,node("div","edge","Standing edge · "+side));
+ return fig;
+}
+function populate(select,values){for(const [value,name] of values){const o=node("option","",name);o.value=value;select.append(o);}}
+populate(el("item"),data.map(p=>[p.id,p.id+" · "+p.name]));populate(el("col"),[..."ABCDE"].map((s,i)=>[i,s]));populate(el("row"),[..."123"].map((s,i)=>[i,s]));
+function draw(){
+ el("maps").replaceChildren(map("front"),map("rear"));
+ el("manifest").replaceChildren(...data.map(p=>{const tr=node("tr");for(const str of [p.id,p.name,label(p),label(rear(p))])tr.append(node("td","",str));return tr;}));
+}
+function status(message,error=false){el("status").textContent=message;el("status").classList.toggle("error",error);}
+function select(id){
+ selected=id;const p=data.find(q=>q.id===id);
+ el("item").value=p.id;el("col").value=p.x;el("row").value=p.y;el("turn").value=p.t;
+ status("Tray "+p.id+" currently sits at "+position(p)+" front / "+position(rear(p))+" rear.");draw();
+}
+el("item").addEventListener("change",e=>select(e.target.value));
+el("move").addEventListener("submit",e=>{
+ e.preventDefault();const result=relocate(data,selected,+el("col").value,+el("row").value,+el("turn").value);
+ if(result.error){status(result.error+" No trays moved.",true);return;}
+ data=result.placements;const p=data.find(q=>q.id===selected);draw();status("Saved tray "+p.id+" at "+position(p)+" front / "+position(rear(p))+" rear.");
+});
+el("reset").addEventListener("click",()=>{data=copySample();select("01");status("Sample restored.");});
+el("print").addEventListener("click",()=>window.print());
+el("export").addEventListener("click",()=>{
+ const url=URL.createObjectURL(new Blob([csv(data)],{type:"text/csv;charset=utf-8"})), a=node("a");a.href=url;a.download="Case_Key_positions.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Position CSV prepared.");
+});
+select("01");
+</script>
+</body></html>
